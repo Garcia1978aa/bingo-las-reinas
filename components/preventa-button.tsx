@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+
 export function PreventaButton() {
   const handleClick = () => {
     // Trackeo de conversiones
@@ -14,14 +16,8 @@ export function PreventaButton() {
   }
 
   return (
-    <a
-      href="https://docs.google.com/forms/d/1wWSVk3xCa9KFqSfQ9P39lTqlmTHB5-cT-50HzKej4w0/edit"
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={handleClick}
-      className="btn-glam"
-    >
+    <Link href="/preventa" onClick={handleClick} className="btn-glam">
       RESERVA EN PREVENTA
-    </a>
+    </Link>
   )
 }

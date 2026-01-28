@@ -1,0 +1,85 @@
+/* Estilos específicos para la página de preventa */
+.form-container {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animación para el botón */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 0, 170, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 0, 170, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 0, 170, 0);
+  }
+}
+
+button[type="submit"] {
+  animation: pulse 2s infinite;
+}
+
+/* Elementos decorativos */
+.form-container::before,
+.form-container::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.form-container::before {
+  background: radial-gradient(circle, rgba(255, 0, 170, 0.4) 0%, rgba(255, 0, 170, 0) 70%);
+  top: -50px;
+  left: -50px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.form-container::after {
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.4) 0%, rgba(212, 175, 55, 0) 70%);
+  bottom: -50px;
+  right: -50px;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Mejoras para dispositivos móviles */
+@media (max-width: 640px) {
+  .form-container {
+    padding: 20px;
+    margin: 20px auto;
+  }
+}
+
+/* Efecto de brillo para el borde del formulario */
+@keyframes borderGlow {
+  0% {
+    border-color: rgba(255, 0, 170, 0.7);
+  }
+  50% {
+    border-color: rgba(212, 175, 55, 0.7);
+  }
+  100% {
+    border-color: rgba(255, 0, 170, 0.7);
+  }
+}
+
+.form-glow {
+  border: 2px solid rgba(255, 0, 170, 0.7);
+  animation: borderGlow 3s infinite;
+}

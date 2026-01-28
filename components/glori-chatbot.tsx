@@ -26,7 +26,7 @@ const chatbotQuestions: ChatbotQuestion[] = [
       "¿Entradas? Claro, cielo. Pero antes dime: ¿vas a venir vestida para ganar o para arrasar? (y solo hay una respuesta correcta).",
     link: {
       text: "OBTENER ENTRADAS",
-      url: "https://docs.google.com/forms/d/1wWSVk3xCa9KFqSfQ9P39lTqlmTHB5-cT-50HzKej4w0/edit",
+      url: "/preventa",
     },
   },
   {

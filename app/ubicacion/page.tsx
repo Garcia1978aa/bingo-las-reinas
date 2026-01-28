@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { MapPin, Clock, Calendar, Phone, Mail } from "lucide-react"
 import { ImageCarousel } from "@/components/image-carousel"
+import Link from "next/link"
 
 export default function UbicacionPage() {
   const [isLoaded, setIsLoaded] = useState(false)
@@ -41,6 +42,14 @@ export default function UbicacionPage() {
       alt: "Terraza exterior",
     },
   ]
+
+  // Función para trackear la conversión en Meta Pixel
+  const handlePreventaClick = () => {
+    if (typeof window !== "undefined" && (window as any).fbq) {
+      console.log("Tracking InitiateCheckout event")
+      ;(window as any).fbq("track", "InitiateCheckout")
+    }
+  }
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
@@ -150,16 +159,15 @@ export default function UbicacionPage() {
         </div>
       </div>
 
-      {/* Botón de reserva */}
+      {/* Botón de reserva - Actualizado para dirigir a la página de preventa */}
       <div className="text-center">
-        <a
-          href="https://docs.google.com/forms/d/1wWSVk3xCa9KFqSfQ9P39lTqlmTHB5-cT-50HzKej4w0/edit"
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/preventa"
+          onClick={handlePreventaClick}
           className="inline-block bg-[#d63400] text-white px-6 py-3 rounded-full font-bold hover:bg-[#d63400]/80 transition-all duration-300 transform hover:scale-105"
         >
           RESERVA TU ENTRADA
-        </a>
+        </Link>
       </div>
     </div>
   )

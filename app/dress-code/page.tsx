@@ -1,3 +1,5 @@
+"use client"
+
 // Cambiar el título y el texto descriptivo
 export default function DressCodePage() {
   const images = [
@@ -32,6 +34,14 @@ export default function DressCodePage() {
       description: "Porque los hombres de verdad no temen al glamour ni a las pieles",
     },
   ]
+
+  // Función para trackear la conversión en Meta Pixel
+  const handlePreventaClick = () => {
+    if (typeof window !== "undefined" && (window as any).fbq) {
+      console.log("Tracking InitiateCheckout event")
+      ;(window as any).fbq("track", "InitiateCheckout")
+    }
+  }
 
   return (
     <div className="min-h-screen bg-[#111111] text-white py-12">
@@ -80,10 +90,10 @@ export default function DressCodePage() {
             Reserva tu entrada para BINGO Las Reinas del Cartón y prepárate para una noche donde tu look será recordado.
           </p>
           <div className="flex justify-center space-x-4">
+            {/* Botón actualizado para dirigir a la página de preventa */}
             <a
-              href="https://docs.google.com/forms/d/1wWSVk3xCa9KFqSfQ9P39lTqlmTHB5-cT-50HzKej4w0/edit"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/preventa"
+              onClick={handlePreventaClick}
               className="bg-[#d63400] text-white px-6 py-2 rounded-full hover:bg-[#d63400]/80 transition-colors"
             >
               Reserva tu entrada

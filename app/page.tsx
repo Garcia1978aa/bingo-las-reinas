@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { useIsMobile } from "@/hooks/use-mobile"
 
 export default function Home() {
@@ -26,8 +27,9 @@ export default function Home() {
   // URL del video optimizado para iOS
   const iosVideoUrl = `https://hebbkx1anhila5yf.public.blob.vercel-storage.com/V%C3%ADdeo%20Home%20Bingo%20Ok-RuKDOnGjNCYPqCCqgLuuhIUR1LX5DW.mp4?t=${timestamp}`
 
-  // URL directa al Blob Storage para el logo
-  const logoUrl = `https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BINGO%20%282%29ok-KtOJDuXFzt2QxcLjlwKbCPTnqFYhKA.png?t=${timestamp}`
+  // Usar el nuevo logo proporcionado
+  const logoUrl =
+    "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BINGO%20%282%29ok-w8AUoizcd4WaVVMWP2YJprYDKjX1f9.png"
 
   // Efecto para manejar la carga del video
   useEffect(() => {
@@ -80,6 +82,14 @@ export default function Home() {
     console.log("Is Mobile:", isMobile)
   }, [isIOS, iosVideoUrl, videoUrl, isMobile])
 
+  // Función para trackear la conversión en Meta Pixel
+  const handlePreventaClick = () => {
+    if (typeof window !== "undefined" && (window as any).fbq) {
+      console.log("Tracking InitiateCheckout event")
+      ;(window as any).fbq("track", "InitiateCheckout")
+    }
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
       {/* Contenedor principal - Video, logo y botón */}
@@ -109,10 +119,10 @@ export default function Home() {
               {/* Usar directamente la URL del Blob Storage con timestamp para no-iOS */}
               <source src={videoUrl} type="video/webm" />
               {/* Fuentes alternativas con timestamp */}
-              <source src={`/videos/home-video.mp4?t=${timestamp}`} type="video/mp4" />
+              <source src={`https://hebbkx1anhila5yf.public.blob.vercel-storage.com/V%C3%8DDEO%20HOME%20BINGO%20%281%29-3QD5bS6iAKyuROaJ48u0X5V82RuDhb.mp4?t=${timestamp}`} type="video/mp4" />
             </>
           )}
-          <source src={`/videos/home-video-mobile.mp4?t=${timestamp}`} type="video/mp4" />
+          <source src={`https://hebbkx1anhila5yf.public.blob.vercel-storage.com/V%C3%8DDEO%20HOME%20BINGO%20ok-XLGU0a73DMgMou1E1p96TTvaYwBLl1.mp4?t=${timestamp}`} type="video/mp4" />
           Tu navegador no soporta videos HTML5.
         </video>
 
@@ -129,29 +139,28 @@ export default function Home() {
 
         {/* Logo y botón superpuestos */}
         <div className="absolute inset-0 z-30 flex flex-col items-center justify-center">
-          {/* Logo centrado */}
+          {/* Logo centrado - Ajustado para el nuevo logo */}
           <div className="animate-[fadeIn_1s] mb-16">
             <Image
               src={logoUrl || "/placeholder.svg"}
               alt="BINGO Las Reinas del Cartón"
-              width={isMobile ? 320 : 550}
-              height={isMobile ? 160 : 275}
+              width={isMobile ? 300 : 500}
+              height={isMobile ? 150 : 250}
               className="max-w-full h-auto"
               priority
               unoptimized={true}
             />
           </div>
 
-          {/* Botón de preventa */}
+          {/* Botón de preventa - Ahora enlaza a la página de preventa */}
           <div className="animate-[fadeIn_1.3s] mt-20">
-            <a
-              href="https://docs.google.com/forms/d/1wWSVk3xCa9KFqSfQ9P39lTqlmTHB5-cT-50HzKej4w0/edit"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-gradient-to-r from-[#d63400] to-[#ff5722] text-white px-8 py-3 md:px-10 md:py-4 rounded-full text-lg md:text-xl font-bold shadow-[0_5px_20px_rgba(214,52,0,0.4)] hover:shadow-[0_8px_25px_rgba(255,87,34,0.7)] transition-all duration-300 transform hover:scale-105 hover:translate-y-[-5px] animate-pulse"
+            <Link
+              href="/preventa"
+              onClick={handlePreventaClick}
+              className="bg-gradient-to-r from-[#d63400] to-[#ff5722] text-white px-8 py-3 md:px-10 md:py-4 rounded-full text-lg md:text-xl font-bold shadow-[0_5px_20px_rgba(214,52,0,0.4)] hover:shadow-[0_8px_25px_rgba(255,87,34,0.7)] transition-all duration-300 transform hover:scale-105 hover:translate-y-[-5px] animate-pulse inline-block"
             >
               RESERVA EN PREVENTA
-            </a>
+            </Link>
           </div>
         </div>
       </div>

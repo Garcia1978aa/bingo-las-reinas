@@ -2,6 +2,7 @@
 
 import { useEffect } from "react"
 import Image from "next/image"
+import Link from "next/link"
 
 export default function ProgramacionPage() {
   // Añadir fuente Playfair Display
@@ -16,6 +17,14 @@ export default function ProgramacionPage() {
       document.head.removeChild(link)
     }
   }, [])
+
+  // Función para trackear la conversión en Meta Pixel
+  const handlePreventaClick = () => {
+    if (typeof window !== "undefined" && (window as any).fbq) {
+      console.log("Tracking InitiateCheckout event")
+      ;(window as any).fbq("track", "InitiateCheckout")
+    }
+  }
 
   return (
     <div className="min-h-screen bg-[#000000] text-white py-12 relative">
@@ -116,12 +125,9 @@ export default function ProgramacionPage() {
               <div className="absolute left-[-10px] top-0 w-5 h-5 rounded-full bg-[#d4af37]"></div>
               <div className="mb-2">
                 <span className="text-white font-bold">20:30 - 21:00</span>
-                <h3 className="text-xl font-bold text-[#d4af37]">Show Drag + Lipsync Battle: "Por una peluca, mato"</h3>
+                <h3 className="text-xl font-bold text-[#d4af37]">Pasarela fatal: "El espejo dijo wow, y aquí estoy"</h3>
               </div>
-              <p className="text-white">
-                Performance con guerra de playback incluida. Tú votas, nosotras brillamos. Habrá premio, pero sobre
-                todo... historia.
-              </p>
+              <p className="text-white">El público vota al look más icónico. Se admiten sobornos emocionales.</p>
             </div>
 
             {/* Evento 8 */}
@@ -153,11 +159,12 @@ export default function ProgramacionPage() {
               <div className="absolute left-[-10px] top-0 w-5 h-5 rounded-full bg-[#d4af37]"></div>
               <div className="mb-2">
                 <span className="text-white font-bold">22:00 - 22:15</span>
-                <h3 className="text-xl font-bold text-[#d4af37]">
-                  Concurso de outfits: "El espejo dijo wow, y aquí estoy"
-                </h3>
+                <h3 className="text-xl font-bold text-[#d4af37]">Lipsync Battle: "Por una peluca, mato"</h3>
               </div>
-              <p className="text-white">El público vota al look más icónico. Se admiten sobornos emocionales.</p>
+              <p className="text-white">
+                Performance con guerra de playback incluida. Tú votas, nosotras brillamos. Habrá premio, pero sobre
+                todo...
+              </p>
             </div>
 
             {/* Evento 11 */}
@@ -189,10 +196,19 @@ export default function ProgramacionPage() {
           <p className="text-white italic mb-2">
             * Los horarios pueden sufrir ligeras variaciones según el nivel de drama de la noche.
           </p>
-          <p className="text-sm text-white">
+          <p className="text-sm text-white mb-8">
             Recuerda que la puntualidad es un concepto relativo en el mundo del espectáculo, pero te recomendamos llegar
             a tiempo para no perderte ni un segundo de glamour.
           </p>
+
+          {/* Nuevo botón de reserva al final de la página */}
+          <Link
+            href="/preventa"
+            onClick={handlePreventaClick}
+            className="inline-block bg-gradient-to-r from-[#ff00aa] to-[#d4af37] text-white px-8 py-3 rounded-full text-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 mt-4"
+          >
+            RESERVA TU ENTRADA
+          </Link>
         </div>
       </div>
     </div>

@@ -40,6 +40,14 @@ export function NavigationMenu() {
     }
   }, [])
 
+  // Función para trackear la conversión en Meta Pixel
+  const handlePreventaClick = () => {
+    if (typeof window !== "undefined" && (window as any).fbq) {
+      console.log("Tracking InitiateCheckout event")
+      ;(window as any).fbq("track", "InitiateCheckout")
+    }
+  }
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -68,12 +76,11 @@ export function NavigationMenu() {
             </div>
           </div>
 
-          {/* Botón de preventa - Siempre visible en desktop */}
+          {/* Botón de preventa - Actualizado para dirigir a la página de preventa */}
           <div>
             <Link
-              href="https://docs.google.com/forms/d/1wWSVk3xCa9KFqSfQ9P39lTqlmTHB5-cT-50HzKej4w0/edit"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/preventa"
+              onClick={handlePreventaClick}
               className="bg-[#FDFD96] text-black px-4 py-2 rounded-full font-bold hover:shadow-[0_5px_15px_rgba(253,253,150,0.4)] transition-all duration-300 hidden md:inline-block"
             >
               PREVENTA
@@ -109,12 +116,11 @@ export function NavigationMenu() {
                 {item.name}
               </Link>
             ))}
+            {/* Botón de preventa en menú móvil - También actualizado */}
             <Link
-              href="https://docs.google.com/forms/d/1wWSVk3xCa9KFqSfQ9P39lTqlmTHB5-cT-50HzKej4w0/edit"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/preventa"
+              onClick={handlePreventaClick}
               className="block px-3 py-2 mt-4 bg-[#FDFD96] text-black rounded-full font-bold text-center"
-              onClick={() => setIsOpen(false)}
             >
               PREVENTA
             </Link>

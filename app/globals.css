@@ -13,9 +13,9 @@
   --blanco: #ffffff;
   --amarillo-pastel: #fdfd96;
 
-  /* Variables de fuentes */
-  --fuente-titulos: "Bodoni Moda", serif;
-  --fuente-textos: "Montserrat", sans-serif;
+  /* Variables de fuentes - usando next/font */
+  --fuente-titulos: var(--font-bodoni);
+  --fuente-textos: var(--font-montserrat);
 }
 
 body {

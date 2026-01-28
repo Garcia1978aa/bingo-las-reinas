@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Instagram, Facebook, Twitter } from "lucide-react"
+import Link from "next/link"
 
 export function ContactSection() {
   return (
@@ -121,14 +122,9 @@ export function ContactSection() {
               <p className="text-gray-300 mb-4">
                 Reserva tu mesa VIP y disfruta de beneficios exclusivos durante el evento.
               </p>
-              <a
-                href="https://docs.google.com/forms/d/1wWSVk3xCa9KFqSfQ9P39lTqlmTHB5-cT-50HzKej4w0/edit"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-glam inline-block"
-              >
+              <Link href="/preventa" className="btn-glam inline-block">
                 Reserva VIP
-              </a>
+              </Link>
             </div>
           </div>
         </div>

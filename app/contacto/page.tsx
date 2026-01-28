@@ -4,6 +4,14 @@ import { MapPin, Mail, Phone, Calendar, Clock } from "lucide-react"
 import Link from "next/link"
 
 export default function ContactoPage() {
+  // Función para trackear la conversión en Meta Pixel
+  const handlePreventaClick = () => {
+    if (typeof window !== "undefined" && (window as any).fbq) {
+      console.log("Tracking InitiateCheckout event")
+      ;(window as any).fbq("track", "InitiateCheckout")
+    }
+  }
+
   return (
     <div className="min-h-screen bg-[#111111] text-white">
       {/* Encabezado */}
@@ -20,14 +28,14 @@ export default function ContactoPage() {
         <p className="text-sm md:text-base mb-4">
           Cariño, pregúntame lo que necesites saber... ¡Si me pillas de buen humor hasta te contesto!
         </p>
-        <a
-          href="https://docs.google.com/forms/d/1CfxHcJdJUh4VTLMX1QIG-aWV__Q3-luIZXB0jxCvmPA/edit"
+        {/* Botón actualizado para dirigir a la página de preventa */}
+        <Link
+          href="/preventa"
+          onClick={handlePreventaClick}
           className="btn-glam text-sm md:text-base py-3 px-5 md:py-4 md:px-6 inline-block w-full md:w-auto"
-          target="_blank"
-          rel="noopener noreferrer"
         >
           ¿QUÉ QUIERES, AMOR?
-        </a>
+        </Link>
       </section>
 
       {/* Información de contacto actualizada */}

@@ -3,47 +3,47 @@ import { Heart, Instagram, Facebook } from "lucide-react"
 
 export function Footer() {
   return (
-    <footer className="bg-black py-4 border-t border-[#d63400]/20">
+    <footer className="bg-black py-4 border-t border-[#FFD700]">
       <div className="max-w-6xl mx-auto px-4">
         <div className="text-center">
-          <p className="text-[#d63400] font-bold mb-2">BINGO Las Reinas del Cartón</p>
+          <p className="text-[#E31937] font-bold mb-2 font-heading">BINGO Las Reinas del Cartón</p>
 
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm mb-3">
-            <Link href="/" className="text-white hover:text-[#d63400] transition-colors">
+            <Link href="/" className="text-white hover:text-[#FFD700] transition-colors">
               Inicio
             </Link>
-            <Link href="/que-demonios-es-esto" className="text-white hover:text-[#d63400] transition-colors">
+            <Link href="/que-demonios-es-esto" className="text-white hover:text-[#FFD700] transition-colors">
               Qué demonios es esto
             </Link>
-            <Link href="/galeria" className="text-white hover:text-[#d63400] transition-colors">
+            <Link href="/galeria" className="text-white hover:text-[#FFD700] transition-colors">
               Galería
             </Link>
-            <Link href="/ubicacion" className="text-white hover:text-[#d63400] transition-colors">
+            <Link href="/ubicacion" className="text-white hover:text-[#FFD700] transition-colors">
               Ubicación
             </Link>
-            <Link href="/contacto" className="text-white hover:text-[#d63400] transition-colors">
+            <Link href="/contacto" className="text-white hover:text-[#FFD700] transition-colors">
               Contacto
             </Link>
           </div>
 
           {/* Añadir sección de enlaces legales */}
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs mb-3">
-            <Link href="/legal/terminos" className="text-gray-400 hover:text-[#d63400] transition-colors">
+            <Link href="/legal/terminos" className="text-gray-400 hover:text-[#FFD700] transition-colors">
               Términos y Condiciones
             </Link>
-            <Link href="/legal/privacidad" className="text-gray-400 hover:text-[#d63400] transition-colors">
+            <Link href="/legal/privacidad" className="text-gray-400 hover:text-[#FFD700] transition-colors">
               Política de Privacidad
             </Link>
-            <Link href="/legal/cookies" className="text-gray-400 hover:text-[#d63400] transition-colors">
+            <Link href="/legal/cookies" className="text-gray-400 hover:text-[#FFD700] transition-colors">
               Política de Cookies
             </Link>
-            <Link href="/legal/aviso" className="text-gray-400 hover:text-[#d63400] transition-colors">
+            <Link href="/legal/aviso" className="text-gray-400 hover:text-[#FFD700] transition-colors">
               Aviso Legal
             </Link>
           </div>
 
           {/* Iconos de redes sociales */}
-          <div className="flex justify-center space-x-3 mb-3">
+          <div className="social-icons flex justify-center space-x-3 mb-3">
             {/* Instagram */}
             <a
               href="https://www.instagram.com/bingolasreinasdelcarton?igsh=MXBrN3J6d3hjd2Nscw%3D%3D&utm_source=qr"
@@ -89,7 +89,7 @@ export function Footer() {
 
           <p className="text-white text-xs">
             © {new Date().getFullYear()} BINGO Las Reinas del Cartón. Hecho con{" "}
-            <Heart className="inline text-[#d63400]" size={12} /> en Madrid
+            <Heart className="inline text-[#E31937]" size={12} /> en Madrid
           </p>
         </div>
       </div>

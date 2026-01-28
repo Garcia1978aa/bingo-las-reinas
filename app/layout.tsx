@@ -2,11 +2,27 @@ import type React from "react"
 import type { Metadata } from "next"
 import "./globals.css"
 import ClientLayout from "./client-layout"
+import { Montserrat, Bodoni_Moda } from "next/font/google"
+
+// Configurar las fuentes originales
+const bodoni = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: ["700"],
+  variable: "--font-bodoni",
+  display: "swap",
+})
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-montserrat",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   title: "BINGO Las Reinas del Cartón",
   description: "Reserva ahora en preventa y disfruta de una experiencia única.",
-    generator: 'v0.dev'
+    generator: 'v0.app'
 }
 
 export default function RootLayout({
@@ -15,14 +31,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${bodoni.variable} ${montserrat.variable}`}>
       <head>
-        {/* Google Fonts - Bodoni Moda y Montserrat */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700&family=Montserrat:wght@400;700&display=swap"
-          rel="stylesheet"
-        />
-
         {/* Meta Pixel Code */}
         <script
           dangerouslySetInnerHTML={{
@@ -70,6 +80,3 @@ export default function RootLayout({
     </html>
   )
 }
-
-
-import './globals.css'
